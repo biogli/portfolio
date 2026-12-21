@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NORD — кафе та пекарня | Демо-проєкт</title>
+  <meta name="description" content="Демо-сайт кафе NORD: онлайн-меню з категоріями й кошиком, замовлення з доставкою чи самовивозом і бронювання столика.">
+  <meta name="theme-color" content="#12100e">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="css/restaurant.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/restaurant.js" defer></script>
+</head>
+<body class="cafe">
+  <a class="skip-link" href="#menu">Перейти до меню</a>
+
+  <div class="demo-strip">
+    <div class="demo-strip__inner">
+      <a href="../index.html#cases"><span aria-hidden="true">←</span> Усі проєкти</a>
+      <span>Демо-проєкт · local.dev</span>
+    </div>
+  </div>
+
+  <header class="cafe-header" id="cafe-header">
+    <div class="cafe-container cafe-header__inner">
+      <a class="cafe-logo" href="#top" aria-label="NORD — на головну">
+        <span class="cafe-logo__name">NORD</span>
+        <span class="cafe-logo__sub">cafe &amp; bakery</span>
+      </a>
+
+      <nav class="cafe-nav" aria-label="Основна навігація">
+        <a href="#menu">Меню</a>
+        <a href="#about">Про кафе</a>
+        <a href="#booking">Бронювання столика</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+
+      <div class="cafe-header__actions">
+        <a class="cafe-header__book" href="#booking">Забронювати</a>
+        <button class="cart-btn" type="button" id="cart-open" aria-label="Відкрити кошик, товарів: 0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-btn__text">Кошик</span>
+          <span class="cart-btn__count" id="cart-count" data-cart-count hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= HERO ======================= -->
+    <section class="cafe-hero" id="top">
+      <div class="cafe-container cafe-hero__grid">
+        <div class="cafe-hero__copy">
+          <p class="cafe-eyebrow reveal"><span aria-hidden="true"></span>Кафе на розі · з 2014 року</p>
+          <h1 class="reveal" style="--delay:.06s">Теплі сніданки, чесна кухня й кава, заради якої хочеться <em>повернутися.</em></h1>
+          <p class="cafe-hero__lead reveal" style="--delay:.12s">NORD — невелике кафе й пекарня на Лісовій. Готуємо з простих продуктів, печемо хліб щоранку й відчинені з восьмої до одинадцятої — без вихідних.</p>
+          <div class="cafe-hero__actions reveal" style="--delay:.18s">
+            <a class="c-btn c-btn--primary" href="#menu">Дивитися меню</a>
+            <a class="c-btn c-btn--ghost" href="#booking">Забронювати столик</a>
+          </div>
+          <dl class="cafe-hero__meta reveal" style="--delay:.24s">
+            <div><dt>Години роботи</dt><dd>Пн–Нд · 08:00–23:00</dd></div>
+            <div><dt>Адреса</dt><dd>вул. Лісова, 14</dd></div>
+            <div><dt>Кухня</dt><dd>Сніданки цілий день</dd></div>
+          </dl>
+        </div>
+
+        <div class="cafe-hero__art reveal" style="--delay:.14s" aria-hidden="true">
+          <div class="cafe-hero__ring"></div>
+          <div class="cafe-hero__plate">
+            <div class="dish-art">
+              <span class="dish-art__sauce"></span>
+              <span class="dish-art__syrnik dish-art__syrnik--1"></span>
+              <span class="dish-art__syrnik dish-art__syrnik--2"></span>
+              <span class="dish-art__syrnik dish-art__syrnik--3"></span>
+              <span class="dish-art__cream"></span>
+              <span class="dish-art__berry dish-art__berry--1"></span>
+              <span class="dish-art__berry dish-art__berry--2"></span>
+              <span class="dish-art__berry dish-art__berry--3"></span>
+              <span class="dish-art__berry dish-art__berry--4"></span>
+              <span class="dish-art__leaf dish-art__leaf--1"></span>
+              <span class="dish-art__leaf dish-art__leaf--2"></span>
+            </div>
+          </div>
+          <div class="cafe-hero__note cafe-hero__note--top">
+            <small>Хіт сніданків</small>
+            <strong>Сирники NORD</strong>
+            <span>210 ₴ · 220 г</span>
+          </div>
+          <div class="cafe-hero__note cafe-hero__note--bottom">
+            <span class="cafe-hero__pulse"></span>
+            <div>
+              <small>Щоранку</small>
+              <strong>Свіжа випічка до кави</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cafe-marquee" aria-hidden="true">
+      <div class="cafe-marquee__track">
+        <span>Свіжа випічка</span><i>✦</i><span>Сніданки цілий день</span><i>✦</i><span>Кава з собою</span><i>✦</i><span>Власна пекарня</span><i>✦</i><span>Літня веранда</span><i>✦</i>
+        <span>Свіжа випічка</span><i>✦</i><span>Сніданки цілий день</span><i>✦</i><span>Кава з собою</span><i>✦</i><span>Власна пекарня</span><i>✦</i><span>Літня веранда</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ======================= ПРО КАФЕ ======================= -->
+    <section class="cafe-about" id="about">
+      <div class="cafe-container cafe-about__grid">
+        <div class="cafe-about__intro reveal">
+          <span class="cafe-label"><span>01</span> Про кафе</span>
+          <h2>Місце, куди заходять поснідати й залишаються до вечора.</h2>
+          <p>NORD починався з маленької пекарні й трьох столиків біля вікна. Сьогодні в нас усе те саме, тільки столиків більше: тісто ставимо звечора, каву обсмажуємо невеликими партіями, а гостей упізнаємо в обличчя.</p>
+        </div>
+
+        <ul class="cafe-about__facts">
+          <li class="cafe-about__fact reveal">
+            <span class="cafe-about__num">01</span>
+            <div>
+              <h3>Власна пекарня</h3>
+              <p>Круасани, багети й булочки з корицею печемо щоранку. До дев’ятої ранку полиця пахне так, що складно пройти повз.</p>
+            </div>
+          </li>
+          <li class="cafe-about__fact reveal" style="--delay:.08s">
+            <span class="cafe-about__num">02</span>
+            <div>
+              <h3>Сніданки цілий день</h3>
+              <p>Сирники, каші й яйця бенедикт готуємо будь-коли, поки відчинені двері. Сніданок о сьомій вечора — у нас це нормально.</p>
+            </div>
+          </li>
+          <li class="cafe-about__fact reveal" style="--delay:.16s">
+            <span class="cafe-about__num">03</span>
+            <div>
+              <h3>Веранда й кава з собою</h3>
+              <p>Улітку відкриваємо 12 столиків у саду. А якщо поспішаєте — наливаємо каву й пакуємо випічку з собою за пару хвилин.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= МЕНЮ ======================= -->
+    <section class="cafe-menu" id="menu">
+      <div class="cafe-container">
+        <header class="cafe-menu__head">
+          <div class="reveal">
+            <span class="cafe-label cafe-label--dark"><span>02</span> Меню</span>
+            <h2>Меню, яке хочеться гортати не поспішаючи.</h2>
+          </div>
+          <p class="reveal" style="--delay:.08s">Обирайте страви, додавайте до кошика й оформлюйте замовлення на доставку чи самовивіз. Нічого не треба нікуди переписувати.</p>
+        </header>
+
+        <div class="menu-toolbar reveal">
+          <div class="menu-tabs" role="tablist" aria-label="Категорії меню">
+            <button class="menu-tab is-active" type="button" role="tab" id="tab-breakfast" aria-selected="true" aria-controls="menu-grid" data-category="breakfast">Сніданки</button>
+            <button class="menu-tab" type="button" role="tab" id="tab-main" aria-selected="false" aria-controls="menu-grid" data-category="main" tabindex="-1">Основне</button>
+            <button class="menu-tab" type="button" role="tab" id="tab-salads" aria-selected="false" aria-controls="menu-grid" data-category="salads" tabindex="-1">Салати й закуски</button>
+            <button class="menu-tab" type="button" role="tab" id="tab-desserts" aria-selected="false" aria-controls="menu-grid" data-category="desserts" tabindex="-1">Десерти</button>
+            <button class="menu-tab" type="button" role="tab" id="tab-drinks" aria-selected="false" aria-controls="menu-grid" data-category="drinks" tabindex="-1">Напої</button>
+          </div>
+          <span class="menu-toolbar__hint" id="menu-hint" aria-live="polite"></span>
+        </div>
+
+        <div class="menu-grid" id="menu-grid" role="tabpanel" aria-labelledby="tab-breakfast" tabindex="0"></div>
+        <noscript>
+          <p class="menu-noscript">Для інтерактивного меню й кошика увімкніть JavaScript — або просто запитайте меню в офіціанта.</p>
+        </noscript>
+
+        <p class="menu-note reveal">Усі ціни вказані в гривнях. Якщо у вас є алергія чи обмеження в харчуванні — скажіть про це, і ми підкажемо відповідні страви.</p>
+      </div>
+    </section>
+
+    <!-- ======================= БРОНЮВАННЯ СТОЛИКА ======================= -->
+    <section class="cafe-booking" id="booking">
+      <div class="cafe-container cafe-booking__grid">
+        <div class="cafe-booking__intro reveal">
+          <span class="cafe-label"><span>03</span> Бронювання столика</span>
+          <h2>Столик на сніданок, вечерю чи велику компанію.</h2>
+          <p>Залиште заявку, і ми притримаємо столик. Для компаній від восьми осіб краще написати заздалегідь — зберемо столи разом і підкажемо, що замовити.</p>
+
+          <dl class="cafe-booking__info">
+            <div><dt>Де</dt><dd>вул. Лісова, 14 · вхід з двору</dd></div>
+            <div><dt>Коли</dt><dd>Пн–Нд з 08:00 до 23:00</dd></div>
+            <div><dt>Телефон</dt><dd><a href="tel:+380671234567">+380 (67) 123-45-67</a></dd></div>
+          </dl>
+
+          <p class="cafe-booking__tip"><span aria-hidden="true">✦</span>Бронь тримаємо 20 хвилин. Якщо плани змінилися — просто напишіть або зателефонуйте, ми все виправимо.</p>
+        </div>
+
+        <div class="cafe-booking__card reveal" style="--delay:.1s">
+          <form class="bk-form" id="booking-form" novalidate>
+            <div class="bk-form__head">
+              <h3>Забронювати столик</h3>
+              <span>Зазвичай відповідаємо протягом 15 хвилин</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="bk-name">Ім’я <span aria-hidden="true">*</span></label>
+                <input id="bk-name" name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися" required>
+                <span class="field__error">Напишіть, як до вас звертатися</span>
+              </div>
+              <div class="field">
+                <label for="bk-phone">Телефон <span aria-hidden="true">*</span></label>
+                <input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380 (__) ___-__-__" required>
+                <span class="field__error">Залиште телефон для підтвердження</span>
+              </div>
+              <div class="field">
+                <label for="bk-date">Дата <span aria-hidden="true">*</span></label>
+                <input id="bk-date" name="date" type="date" required>
+                <span class="field__error">Виберіть дату</span>
+              </div>
+              <div class="field">
+                <label for="bk-time">Час <span aria-hidden="true">*</span></label>
+                <select id="bk-time" name="time" required>
+                  <option value="" selected disabled>Виберіть час</option>
+                </select>
+                <span class="field__error">Виберіть зручний час</span>
+              </div>
+              <div class="field">
+                <label for="bk-guests">Гостей <span aria-hidden="true">*</span></label>
+                <select id="bk-guests" name="guests" required>
+                  <option value="1">1 гість</option>
+                  <option value="2" selected>2 гості</option>
+                  <option value="3">3 гості</option>
+                  <option value="4">4 гості</option>
+                  <option value="5">5 гостей</option>
+                  <option value="6">6 гостей</option>
+                  <option value="7">7 гостей</option>
+                  <option value="8">8 гостей</option>
+                  <option value="більше 8">Більше 8 — банкет</option>
+                </select>
+                <span class="field__error">Вкажіть кількість гостей</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bk-wishes">Побажання</label>
+              <textarea id="bk-wishes" name="wishes" rows="2" placeholder="Столик біля вікна, дитячий стілець, день народження..."></textarea>
+            </div>
+
+            <button class="c-btn c-btn--primary c-btn--full" type="submit">Забронювати столик</button>
+            <p class="form-note">Демо-режим: бронювання не надсилається в кафе. У робочій версії заявка прийшла б адміністратору в Telegram.</p>
+          </form>
+
+          <div class="bk-success" id="booking-success" role="status" aria-live="polite" hidden>
+            <span class="bk-success__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 6.5"/></svg>
+            </span>
+            <span class="cafe-label"><span>Готово</span> Бронювання</span>
+            <h3>Столик заброньовано!</h3>
+            <p id="booking-success-text"></p>
+            <dl class="bk-success__details">
+              <div><dt>Дата</dt><dd id="bk-success-date"></dd></div>
+              <div><dt>Час</dt><dd id="bk-success-time"></dd></div>
+              <div><dt>Гостей</dt><dd id="bk-success-guests"></dd></div>
+            </dl>
+            <p class="form-note">Це демо-проєкт: бронювання не надіслано в кафе. У робочій версії адміністратор уже отримав би сповіщення в Telegram.</p>
+            <button class="c-btn c-btn--ghost c-btn--full" type="button" id="booking-reset">Забронювати ще один столик</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= ПІДВАЛ ======================= -->
+  <footer class="cafe-footer" id="contacts">
+    <div class="cafe-container">
+      <div class="cafe-footer__top" data-reveal>
+        <div class="cafe-footer__brand">
+          <a class="cafe-logo cafe-logo--footer" href="#top" aria-label="NORD — догори">
+            <span class="cafe-logo__name">NORD</span>
+            <span class="cafe-logo__sub">cafe &amp; bakery</span>
+          </a>
+          <p>Сніданки, випічка й кава на Лісовій. Працюємо щодня, любимо постійних гостей і знайомимося з новими.</p>
+        </div>
+        <div class="cafe-footer__col">
+          <h3>Знайти нас</h3>
+          <p>вул. Лісова, 14<br>5 хвилин від міського парку</p>
+        </div>
+        <div class="cafe-footer__col">
+          <h3>Зв’язатися</h3>
+          <p><a href="tel:+380671234567">+380 (67) 123-45-67</a><br><a href="mailto:hello@nord-cafe.ua">hello@nord-cafe.ua</a></p>
+        </div>
+        <div class="cafe-footer__col">
+          <h3>Ми відчинені</h3>
+          <p>Пн–Нд · 08:00–23:00<br>Кухня до 22:30</p>
+        </div>
+      </div>
+      <div class="cafe-footer__bottom">
+        <span>© 2026 NORD. Демо-проєкт для портфоліо.</span>
+        <a href="../index.html#cases"><span aria-hidden="true">←</span> Усі проєкти local.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= КОШИК ======================= -->
+  <div class="cart-overlay" id="cart-overlay" hidden></div>
+
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+    <header class="cart-drawer__head">
+      <div>
+        <span class="cafe-label"><span>Замовлення</span> NORD</span>
+        <h2 id="cart-title">Кошик</h2>
+      </div>
+      <button class="cart-drawer__close" type="button" id="cart-close" aria-label="Закрити кошик">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="cart-drawer__body" id="cart-body"></div>
+    <footer class="cart-drawer__foot" id="cart-foot"></footer>
+  </aside>
+
+  <div class="cart-fab" id="cart-fab" hidden>
+    <button class="cart-fab__btn" type="button" id="cart-fab-open">
+      <span class="cart-fab__label">
+        <span class="cart-fab__count" data-cart-count>0</span>
+        <span>Відкрити кошик</span>
+      </span>
+      <strong class="cart-fab__sum" data-cart-total>0 ₴</strong>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

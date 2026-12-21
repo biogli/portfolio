@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APEX — детейлінг-студія | Демо-проєкт</title>
+  <meta name="description" content="Демо-сайт детейлінг-студії APEX: послуги та прайс, калькулятор вартості й онлайн-запис на детейлінг.">
+  <meta name="theme-color" content="#070b12">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="css/auto.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/auto.js" defer></script>
+</head>
+<body class="apex">
+  <a class="skip-link" href="#services">Перейти до послуг</a>
+
+  <div class="demo-strip">
+    <div class="demo-strip__inner">
+      <a href="../index.html#cases"><span aria-hidden="true">←</span> Усі проєкти</a>
+      <span>Демо-проєкт · local.dev</span>
+    </div>
+  </div>
+
+  <header class="apex-header" id="apex-header">
+    <div class="apex-container apex-header__inner">
+      <a class="apex-logo" href="#top" aria-label="APEX — на головну">
+        <span class="apex-logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M5 23 13.5 8h5L27 23h-5.4l-1.4-2.8h-7.6L11.2 23H5Zm8.3-6.4h4.4l-2.2-4.4-2.2 4.4Z" fill="currentColor"/></svg>
+        </span>
+        <span class="apex-logo__text">APEX<small>detailing studio</small></span>
+      </a>
+
+      <nav class="apex-nav" aria-label="Основна навігація">
+        <a href="#services">Послуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#about">Про студію</a>
+        <a href="#booking">Запис</a>
+      </nav>
+
+      <div class="apex-header__actions">
+        <a class="apex-header__phone" href="tel:+380441234567">+380 (44) 123-45-67</a>
+        <a class="a-btn a-btn--primary a-btn--sm" href="#booking">Записатися</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= HERO ======================= -->
+    <section class="apex-hero" id="top">
+      <div class="apex-hero__glow" aria-hidden="true"></div>
+      <div class="apex-container apex-hero__grid">
+        <div class="apex-hero__copy">
+          <p class="apex-eyebrow reveal"><span aria-hidden="true"></span>Детейлінг-студія · Київ</p>
+          <h1 class="reveal" style="--delay:.06s">Ваш автомобіль — <span>знову як із автосалону.</span></h1>
+          <p class="apex-hero__lead reveal" style="--delay:.12s">APEX — студія детейлінгу для тих, хто помічає деталі. Дбайливе миття, хімчистка, полірування й кераміка — в одному місці та за зрозумілими цінами.</p>
+          <div class="apex-hero__actions reveal" style="--delay:.18s">
+            <a class="a-btn a-btn--primary" href="#calculator">
+              Розрахувати вартість
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="a-btn a-btn--ghost" href="#booking">Записатися на огляд</a>
+          </div>
+          <ul class="apex-hero__points reveal" style="--delay:.24s">
+            <li><span aria-hidden="true">✓</span> Працюємо лише в боксі, без черг</li>
+            <li><span aria-hidden="true">✓</span> Фотозвіт до і після в Telegram</li>
+            <li><span aria-hidden="true">✓</span> Гарантія на роботи до 12 місяців</li>
+          </ul>
+        </div>
+
+        <div class="apex-hero__visual reveal" style="--delay:.14s">
+          <div class="apex-stage">
+            <div class="apex-stage__grid" aria-hidden="true"></div>
+            <span class="apex-stage__label">APEX / detailing studio</span>
+            <svg class="apex-car" viewBox="0 0 760 320" role="img" aria-label="Спортивний седан після детейлінгу">
+              <defs>
+                <linearGradient id="apexCarHero" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8fd0ff"/>
+                  <stop offset=".42" stop-color="#3f93eb"/>
+                  <stop offset="1" stop-color="#103566"/>
+                </linearGradient>
+                <linearGradient id="apexGlassHero" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e3f4ff" stop-opacity=".92"/>
+                  <stop offset=".5" stop-color="#5b9fd8" stop-opacity=".55"/>
+                  <stop offset="1" stop-color="#0c1c30" stop-opacity=".92"/>
+                </linearGradient>
+                <radialGradient id="apexFloorHero" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#4da3ff" stop-opacity=".55"/>
+                  <stop offset=".6" stop-color="#1a4f8f" stop-opacity=".25"/>
+                  <stop offset="1" stop-color="#070b12" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="apexRimHero" cx=".4" cy=".35" r=".75">
+                  <stop offset="0" stop-color="#f2f7fc"/>
+                  <stop offset=".55" stop-color="#9aa9b8"/>
+                  <stop offset="1" stop-color="#3a4654"/>
+                </radialGradient>
+                <radialGradient id="apexTireHero" cx=".5" cy=".5" r=".5">
+                  <stop offset=".58" stop-color="#0d1117"/>
+                  <stop offset=".78" stop-color="#232b35"/>
+                  <stop offset="1" stop-color="#070a0e"/>
+                </radialGradient>
+                <linearGradient id="apexShineHero" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset=".45" stop-color="#fff" stop-opacity=".55"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <ellipse cx="380" cy="286" rx="330" ry="28" fill="url(#apexFloorHero)"/>
+
+              <!-- тінь під кузовом -->
+              <ellipse cx="390" cy="252" rx="286" ry="18" fill="#02050a" opacity=".7"/>
+
+              <!-- кузов -->
+              <path d="M76 204 C86 174 122 160 168 154 L246 112 C282 92 330 84 388 86 L478 92 C526 102 570 124 612 150 L676 164 C708 170 726 184 730 204 L728 228 C724 238 710 242 684 242 L654 242 C652 206 622 184 584 184 C546 184 516 206 512 242 L300 242 C296 206 268 184 232 184 C194 184 166 206 164 242 L104 242 C84 242 74 234 74 220 Z" fill="url(#apexCarHero)"/>
+
+              <!-- нижній блик і поріг -->
+              <path d="M166 224 L512 224 L514 238 L164 238 Z" fill="#071c36" opacity=".55"/>
+              <path d="M166 224 L512 224" stroke="#9cd6ff" stroke-opacity=".35" stroke-width="2"/>
+
+              <!-- вікна -->
+              <path d="M262 148 L300 112 C326 98 360 93 392 94 L392 146 Z" fill="url(#apexGlassHero)"/>
+              <path d="M404 94 L474 99 C496 105 514 118 532 138 L404 146 Z" fill="url(#apexGlassHero)"/>
+              <path d="M394 96 L398 148" stroke="#0a1c30" stroke-width="7"/>
+              <path d="M452 104 L472 144" stroke="#0e2946" stroke-opacity=".55" stroke-width="4"/>
+              <path d="M276 136 L314 106 C330 99 344 97 358 96" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+              <!-- лінії дверей і ручки -->
+              <path d="M266 150 C264 176 264 204 262 224" stroke="#08213d" stroke-opacity=".5" stroke-width="2.5" fill="none"/>
+              <path d="M396 150 L398 224" stroke="#08213d" stroke-opacity=".5" stroke-width="2.5" fill="none"/>
+              <path d="M480 150 C486 172 490 196 492 220" stroke="#08213d" stroke-opacity=".45" stroke-width="2.5" fill="none"/>
+              <path d="M296 162 L330 162 M430 162 L466 162" stroke="#cfeaff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- блик по даху й капоту -->
+              <path d="M180 156 C250 144 360 142 470 146 C530 148 590 156 650 168" stroke="#e7f5ff" stroke-opacity=".5" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path d="M560 152 L676 176" stroke="url(#apexShineHero)" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- фари й ліхтарі -->
+              <path d="M676 168 C700 174 716 182 724 194 L690 196 C680 186 674 178 668 172 Z" fill="#eef8ff"/>
+              <path d="M678 172 C698 178 710 184 716 192" stroke="#4da3ff" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M78 186 L128 176 L134 192 L82 202 Z" fill="#ff5c72"/>
+              <path d="M86 190 L122 183" stroke="#ffc2ca" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- бампери -->
+              <path d="M704 224 C714 224 724 222 730 218 L727 232 C722 238 712 240 700 240 Z" fill="#0a1a2c"/>
+              <path d="M76 216 L104 216 L104 238 L82 238 Z" fill="#0a1a2c"/>
+
+              <!-- арки й колеса -->
+              <circle cx="232" cy="236" r="56" fill="#05090f"/>
+              <circle cx="584" cy="236" r="56" fill="#05090f"/>
+
+              <g>
+                <circle cx="232" cy="240" r="46" fill="url(#apexTireHero)"/>
+                <circle cx="232" cy="240" r="29" fill="url(#apexRimHero)"/>
+                <circle cx="232" cy="240" r="10" fill="#1a2430"/>
+                <g stroke="#2c3948" stroke-width="5" stroke-linecap="round">
+                  <path d="M232 222v-7M247 229l5-5M252 244h7M247 256l5 5M232 262v-7M214 256l-5 5M212 240h-7M216 229l-5-5" transform="translate(0,-4)"/>
+                </g>
+              </g>
+              <g>
+                <circle cx="584" cy="240" r="46" fill="url(#apexTireHero)"/>
+                <circle cx="584" cy="240" r="29" fill="url(#apexRimHero)"/>
+                <circle cx="584" cy="240" r="10" fill="#1a2430"/>
+                <g stroke="#2c3948" stroke-width="5" stroke-linecap="round">
+                  <path d="M584 222v-7M599 229l5-5M604 244h7M599 256l5 5M584 262v-7M566 256l-5 5M564 240h-7M568 229l-5-5" transform="translate(0,-4)"/>
+                </g>
+              </g>
+
+              <!-- іскри -->
+              <g fill="#bfe4ff">
+                <path d="M622 132c1.6 6 3.4 7.8 9.4 9.4-6 1.6-7.8 3.4-9.4 9.4-1.6-6-3.4-7.8-9.4-9.4 6-1.6 7.8-3.4 9.4-9.4Z"/>
+                <path d="M174 124c1.1 4.2 2.4 5.5 6.6 6.6-4.2 1.1-5.5 2.4-6.6 6.6-1.1-4.2-2.4-5.5-6.6-6.6 4.2-1.1 5.5-2.4 6.6-6.6Z" opacity=".75"/>
+                <circle cx="652" cy="150" r="3" opacity=".7"/>
+              </g>
+            </svg>
+
+            <div class="apex-float apex-float--top">
+              <span class="apex-float__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.2 7 10 4-1.8 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10" stroke-linecap="round"/></svg>
+              </span>
+              <span><small>Захист кузова</small><strong>Кераміка 9H</strong></span>
+            </div>
+            <div class="apex-float apex-float--bottom">
+              <span class="apex-float__dot" aria-hidden="true"></span>
+              <span><small>Комплекс дня</small><strong>Мийка + хімчистка · від 3 400 ₴</strong></span>
+            </div>
+          </div>
+          <p class="apex-stage__caption"><span>01</span> Кожен автомобіль — в окремому боксі й лише з ручним сушінням</p>
+        </div>
+      </div>
+
+      <div class="apex-container">
+        <dl class="apex-stats reveal">
+          <div><dt>Досвід студії</dt><dd><strong>8</strong> років</dd></div>
+          <div><dt>Автомобілів прийняли</dt><dd><strong>4 200+</strong></dd></div>
+          <div><dt>Гарантія на кераміку</dt><dd><strong>12</strong> місяців</dd></div>
+          <div><dt>Середня оцінка</dt><dd><strong>4.9</strong> з 5</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ======================= ПОСЛУГИ ======================= -->
+    <section class="apex-services" id="services">
+      <div class="apex-container">
+        <header class="apex-head">
+          <div class="reveal">
+            <span class="apex-label"><span>01</span> Послуги та прайс</span>
+            <h2>Догляд, який видно.</h2>
+          </div>
+          <p class="reveal" style="--delay:.08s">Оберіть одну послугу або складіть комплекс: позначайте картки — вони одразу потраплять у калькулятор. Ціни — «від», фінальну суму майстер підтверджує після огляду.</p>
+        </header>
+
+        <div class="apex-services__grid">
+          <button class="apex-service reveal" type="button" data-service="wash" aria-pressed="false">
+            <span class="apex-service__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 6.5"/></svg></span>
+            <span class="apex-service__top"><span class="apex-service__num">01</span><span class="apex-service__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 4 5.5 6.8 5.5 9.8a5.5 5.5 0 0 1-11 0C6.5 9.8 8.8 7 12 3Z"/><path d="M9.5 13.5a2.6 2.6 0 0 0 2.5 2.6"/></svg></span></span>
+            <span class="apex-service__title">Безконтактне миття</span>
+            <span class="apex-service__desc">Двофазна піна, ручне сушіння мікрофіброю, чорніння шин і скло без розводів.</span>
+            <span class="apex-service__meta"><span>45 хвилин</span><strong>від 500 ₴</strong></span>
+          </button>
+
+          <button class="apex-service reveal" type="button" data-service="interior" style="--delay:.06s" aria-pressed="false">
+            <span class="apex-service__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 6.5"/></svg></span>
+            <span class="apex-service__top"><span class="apex-service__num">02</span><span class="apex-service__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/><path d="M4 11a2 2 0 0 1 4 0v4h8v-4a2 2 0 0 1 4 0v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6Z"/><path d="M7 19v1.5M17 19v1.5"/></svg></span></span>
+            <span class="apex-service__title">Хімчистка салону</span>
+            <span class="apex-service__desc">Торнадор, екстрактор і безпечні склади для тканини, шкіри та пластику. Без різких запахів.</span>
+            <span class="apex-service__meta"><span>3 години</span><strong>від 2 900 ₴</strong></span>
+          </button>
+
+          <button class="apex-service reveal" type="button" data-service="polish" style="--delay:.12s" aria-pressed="false">
+            <span class="apex-service__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 6.5"/></svg></span>
+            <span class="apex-service__top"><span class="apex-service__num">03</span><span class="apex-service__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.2l-1.8-5.6-5.7-1.8L10.2 9 12 3.5Z"/><path d="m18.5 15.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg></span></span>
+            <span class="apex-service__title">Полірування кузова</span>
+            <span class="apex-service__desc">Абразивне в 2–3 кроки: прибираємо ризики, голограми й матовість, повертаємо глибину кольору.</span>
+            <span class="apex-service__meta"><span>5 годин</span><strong>від 4 500 ₴</strong></span>
+          </button>
+
+          <button class="apex-service reveal" type="button" data-service="ceramic" aria-pressed="false">
+            <span class="apex-service__badge">Хіт</span>
+            <span class="apex-service__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 6.5"/></svg></span>
+            <span class="apex-service__top"><span class="apex-service__num">04</span><span class="apex-service__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.2 7 10 4-1.8 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span></span>
+            <span class="apex-service__title">Кераміка 9H</span>
+            <span class="apex-service__desc">Двошарове покриття з гідрофобним ефектом: глибина кольору, легке миття та захист до року.</span>
+            <span class="apex-service__meta"><span>1 день</span><strong>від 8 900 ₴</strong></span>
+          </button>
+
+          <button class="apex-service reveal" type="button" data-service="rain" style="--delay:.06s" aria-pressed="false">
+            <span class="apex-service__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 6.5"/></svg></span>
+            <span class="apex-service__top"><span class="apex-service__num">05</span><span class="apex-service__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a4 4 0 0 1 4-6 5.5 5.5 0 0 1 10.5 1.2A3.5 3.5 0 0 1 18 16H7"/><path d="m8 18-1 2.5M12.5 18l-1 2.5M17 18l-1 2.5"/></svg></span></span>
+            <span class="apex-service__title">Антидощ</span>
+            <span class="apex-service__desc">Гідрофобне покриття лобового та передніх стекол: краплі здуває потоком уже з 50 км/год.</span>
+            <span class="apex-service__meta"><span>40 хвилин</span><strong>від 900 ₴</strong></span>
+          </button>
+
+          <button class="apex-service reveal" type="button" data-service="ozone" style="--delay:.12s" aria-pressed="false">
+            <span class="apex-service__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 6.5"/></svg></span>
+            <span class="apex-service__top"><span class="apex-service__num">06</span><span class="apex-service__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg></span></span>
+            <span class="apex-service__title">Озонування</span>
+            <span class="apex-service__desc">Прибирає запахи тютюну, тварин і їжі, знезаражує повітропроводи та кліматичну систему.</span>
+            <span class="apex-service__meta"><span>30 хвилин</span><strong>від 700 ₴</strong></span>
+          </button>
+        </div>
+
+        <p class="apex-services__note reveal"><span aria-hidden="true">i</span> Натисніть на картку, щоб обрати послугу. Повторне натискання знімає вибір — зручно скласти свій комплекс.</p>
+      </div>
+    </section>
+
+    <!-- ======================= КАЛЬКУЛЯТОР ======================= -->
+    <section class="apex-calc" id="calculator">
+      <div class="apex-container">
+        <header class="apex-head apex-head--center reveal">
+          <div>
+            <span class="apex-label"><span>02</span> Калькулятор</span>
+            <h2>Кошторис за хвилину — без дзвінка й очікування.</h2>
+          </div>
+        </header>
+
+        <div class="calc-panel reveal">
+          <div class="calc-controls">
+            <fieldset class="calc-group">
+              <legend><span>01</span> Клас автомобіля</legend>
+              <div class="seg seg--three">
+                <label class="seg__option"><input type="radio" name="car-class" value="compact" data-label="Компакт" data-mult="1"><span>Компакт<small>до 4,3 м</small></span></label>
+                <label class="seg__option"><input type="radio" name="car-class" value="sedan" data-label="Седан" data-mult="1.15" checked><span>Седан<small>4,3–4,9 м</small></span></label>
+                <label class="seg__option"><input type="radio" name="car-class" value="suv" data-label="Кроссовер / SUV" data-mult="1.3"><span>Кросовер / SUV<small>вище й більше</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-group">
+              <legend><span>02</span> Стан автомобіля</legend>
+              <div class="seg seg--three">
+                <label class="seg__option"><input type="radio" name="car-state" value="clean" data-label="Доглянутий" data-mult="1" checked><span>Доглянутий<small>регулярний догляд</small></span></label>
+                <label class="seg__option"><input type="radio" name="car-state" value="medium" data-label="Середній" data-mult="1.15"><span>Середній<small>помітні забруднення</small></span></label>
+                <label class="seg__option"><input type="radio" name="car-state" value="dirty" data-label="Сильний" data-mult="1.3"><span>Сильний<small>давно без догляду</small></span></label>
+              </div>
+            </fieldset>
+
+            <div class="calc-group">
+              <p class="calc-group__legend"><span>03</span> Послуги <em>знижка 5% за 2 послуги та 10% — за 3 і більше</em></p>
+              <div class="calc-chips">
+                <button class="calc-chip" type="button" data-service="wash" aria-pressed="false">Мийка <small>500 ₴</small></button>
+                <button class="calc-chip" type="button" data-service="interior" aria-pressed="false">Хімчистка <small>2 900 ₴</small></button>
+                <button class="calc-chip" type="button" data-service="polish" aria-pressed="false">Полірування <small>4 500 ₴</small></button>
+                <button class="calc-chip" type="button" data-service="ceramic" aria-pressed="false">Кераміка 9H <small>8 900 ₴</small></button>
+                <button class="calc-chip" type="button" data-service="rain" aria-pressed="false">Антидощ <small>900 ₴</small></button>
+                <button class="calc-chip" type="button" data-service="ozone" aria-pressed="false">Озонування <small>700 ₴</small></button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-label="Попередній розрахунок">
+            <div class="calc-summary__head">
+              <span class="apex-label"><span>Кошторис</span> APEX</span>
+              <h3>Попередній розрахунок</h3>
+            </div>
+            <div class="calc-summary__body" id="calc-body" aria-live="polite"></div>
+            <div class="calc-summary__foot">
+              <button class="a-btn a-btn--primary a-btn--full" type="button" id="calc-book" disabled>Записатися з цим розрахунком</button>
+              <p>Розрахунок орієнтовний. Точну вартість майстер підтвердить після огляду — це безкоштовно й займає 10 хвилин.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ПРО СТУДІЮ / ПРОЦЕС ======================= -->
+    <section class="apex-about" id="about">
+      <div class="apex-container apex-about__grid">
+        <div class="apex-about__intro reveal">
+          <span class="apex-label"><span>03</span> Як ми працюємо</span>
+          <h2>Чотири кроки до автомобіля, яким приємно милуватися.</h2>
+          <p>Ми беремо в роботу не більше чотирьох машин на день. Тому кожен автомобіль проходить повний цикл без поспіху, а ви отримуєте фотозвіт на кожному етапі.</p>
+          <a class="a-btn a-btn--ghost" href="#booking">Записатися на огляд</a>
+        </div>
+
+        <ol class="apex-steps">
+          <li class="apex-step reveal">
+            <span class="apex-step__num">01</span>
+            <div><h3>Огляд і кошторис</h3><p>Оцінюємо стан кузова й салону, показуємо, що справді потрібно, і фіксуємо ціну до початку робіт.</p></div>
+          </li>
+          <li class="apex-step reveal" style="--delay:.06s">
+            <span class="apex-step__num">02</span>
+            <div><h3>Мийка й підготовка</h3><p>Двофазне миття, глиняна обробка та знежирення — без цього ні полірування, ні кераміка не тримаються.</p></div>
+          </li>
+          <li class="apex-step reveal" style="--delay:.12s">
+            <span class="apex-step__num">03</span>
+            <div><h3>Основні роботи</h3><p>Майстер працює в освітленому боксі, контролюючи результат під досвіткою. Фото до і після — в Telegram.</p></div>
+          </li>
+          <li class="apex-step reveal" style="--delay:.18s">
+            <span class="apex-step__num">04</span>
+            <div><h3>Видача й рекомендації</h3><p>Показуємо результат, розповідаємо, як доглядати, і ставимо нагадування про наступний візит.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================= ЗАПИС ======================= -->
+    <section class="apex-booking" id="booking">
+      <div class="apex-container apex-booking__grid">
+        <div class="apex-booking__intro reveal">
+          <span class="apex-label"><span>04</span> Онлайн-запис</span>
+          <h2>Оберіть день — решту зробимо самі.</h2>
+          <p>Залиште заявку, і адміністратор зв’яжеться протягом 15 хвилин у робочий час. Якщо сумніваєтеся у виборі послуг, так і напишіть: підберемо комплекс після огляду.</p>
+
+          <dl class="apex-booking__info">
+            <div><dt>Адреса</dt><dd>Київ, вул. Сирецька, 33, корпус 2 · бокс 7</dd></div>
+            <div><dt>Години роботи</dt><dd>Щодня · 09:00–22:00</dd></div>
+            <div><dt>Телефон</dt><dd><a href="tel:+380441234567">+380 (44) 123-45-67</a></dd></div>
+            <div><dt>Telegram</dt><dd><a href="https://t.me/Hyzep" target="_blank" rel="noopener">@Hyzep</a></dd></div>
+          </dl>
+
+          <p class="apex-booking__tip"><span aria-hidden="true">✦</span> Залиште автомобіль зранку — заберете того ж дня. На час робіт є зона очікування з кавою та Wi-Fi.</p>
+        </div>
+
+        <div class="apex-booking__card reveal" style="--delay:.1s">
+          <form class="apex-form" id="apex-form" novalidate>
+            <div class="apex-form__head">
+              <h3>Записатися до студії</h3>
+              <p>Поля із зірочкою обов’язкові</p>
+            </div>
+
+            <div class="apex-form__summary" id="booking-summary" hidden></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="ap-name">Ім’я <span aria-hidden="true">*</span></label>
+                <input id="ap-name" name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися" required>
+                <span class="field__error">Напишіть, як до вас звертатися</span>
+              </div>
+              <div class="field">
+                <label for="ap-phone">Телефон <span aria-hidden="true">*</span></label>
+                <input id="ap-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 (__) ___-__-__" required>
+                <span class="field__error">Залиште телефон у форматі +380 (XX) XXX-XX-XX</span>
+              </div>
+              <div class="field">
+                <label for="ap-car">Автомобіль <span aria-hidden="true">*</span></label>
+                <input id="ap-car" name="car" type="text" placeholder="Марка, модель, колір" required>
+                <span class="field__error">Вкажіть марку й модель</span>
+              </div>
+              <div class="field">
+                <label for="ap-date">Зручна дата <span aria-hidden="true">*</span></label>
+                <input id="ap-date" name="date" type="date" required>
+                <span class="field__error">Виберіть дату</span>
+              </div>
+              <div class="field">
+                <label for="ap-time">Зручний час <span aria-hidden="true">*</span></label>
+                <select id="ap-time" name="time" required>
+                  <option value="" selected disabled>Виберіть час</option>
+                  <option value="09:00">09:00</option>
+                  <option value="10:00">10:00</option>
+                  <option value="11:00">11:00</option>
+                  <option value="12:00">12:00</option>
+                  <option value="13:00">13:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="15:00">15:00</option>
+                  <option value="16:00">16:00</option>
+                  <option value="17:00">17:00</option>
+                  <option value="18:00">18:00</option>
+                  <option value="19:00">19:00</option>
+                  <option value="20:00">20:00</option>
+                </select>
+                <span class="field__error">Виберіть зручний час</span>
+              </div>
+              <div class="field">
+                <label for="ap-source">Звідки дізналися</label>
+                <select id="ap-source" name="source">
+                  <option value="" selected>Не важливо</option>
+                  <option value="Рекомендація">Порада друзів</option>
+                  <option value="Пошук">Пошук в інтернеті</option>
+                  <option value="Соцмережі">Соцмережі</option>
+                  <option value="Проходив повз">Проходив повз</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="ap-comment">Коментар</label>
+              <textarea id="ap-comment" name="comment" rows="2" placeholder="Зручно залишити машину зранку, є сколи на капоті..."></textarea>
+            </div>
+
+            <button class="a-btn a-btn--primary a-btn--full" type="submit">Записатися на огляд</button>
+            <p class="form-note">Демо-режим: заявка не надсилається до студії. У робочій версії вона прийшла б адміністратору в Telegram.</p>
+          </form>
+
+          <div class="apex-success" id="apex-success" role="status" aria-live="polite" hidden>
+            <span class="apex-success__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 6.5"/></svg>
+            </span>
+            <span class="apex-label"><span>Готово</span> Запис</span>
+            <h3>Заявку прийнято!</h3>
+            <p id="apex-success-text"></p>
+            <dl class="apex-success__details">
+              <div><dt>Автомобіль</dt><dd id="apex-success-car"></dd></div>
+              <div><dt>Дата й час</dt><dd id="apex-success-date"></dd></div>
+              <div><dt>Послуги</dt><dd id="apex-success-services"></dd></div>
+              <div><dt>Попередньо</dt><dd id="apex-success-total"></dd></div>
+            </dl>
+            <p class="form-note">Це демо-проєкт: запис не надіслано до студії. У робочій версії адміністратор уже отримав би сповіщення в Telegram.</p>
+            <button class="a-btn a-btn--ghost a-btn--full" type="button" id="apex-reset">Записатися ще раз</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= ПІДВАЛ ======================= -->
+  <footer class="apex-footer" id="contacts">
+    <div class="apex-container">
+      <div class="apex-footer__top" data-reveal>
+        <div class="apex-footer__brand">
+          <a class="apex-logo" href="#top" aria-label="APEX — догори">
+            <span class="apex-logo__mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M5 23 13.5 8h5L27 23h-5.4l-1.4-2.8h-7.6L11.2 23H5Zm8.3-6.4h4.4l-2.2-4.4-2.2 4.4Z" fill="currentColor"/></svg>
+            </span>
+            <span class="apex-logo__text">APEX<small>detailing studio</small></span>
+          </a>
+          <p>Детейлінг без зайвих слів: охайні руки, зрозумілі ціни й автомобіль, який хочеться фотографувати.</p>
+        </div>
+        <div class="apex-footer__col">
+          <h3>Студія</h3>
+          <p>Київ, вул. Сирецька, 33, корп. 2<br>бокс 7 · вхід з двору</p>
+        </div>
+        <div class="apex-footer__col">
+          <h3>Зв’язатися</h3>
+          <p><a href="tel:+380441234567">+380 (44) 123-45-67</a><br><a href="mailto:hello@apex-detailing.ua">hello@apex-detailing.ua</a></p>
+        </div>
+        <div class="apex-footer__col">
+          <h3>Режим роботи</h3>
+          <p>Щодня · 09:00–22:00<br>Останній запис о 20:00</p>
+        </div>
+      </div>
+      <div class="apex-footer__bottom">
+        <span>© 2026 APEX detailing studio. Демо-проєкт для портфоліо.</span>
+        <a href="../index.html#cases"><span aria-hidden="true">←</span> Усі проєкти local.dev</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

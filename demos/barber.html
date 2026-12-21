@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>КОНТУР — барбершоп | Демо-проєкт</title>
+  <meta name="description" content="Демо-сайт барбершопу КОНТУР: послуги та ціни, майстри, онлайн-розклад на 7 днів і швидкий запис у модальному вікні.">
+  <meta name="theme-color" content="#0e0b09">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="css/barber.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/barber.js" defer></script>
+</head>
+<body class="barber">
+  <a class="skip-link" href="#services">Перейти до прайсу</a>
+
+  <div class="demo-strip">
+    <div class="demo-strip__inner">
+      <a href="../index.html#cases"><span aria-hidden="true">←</span> Усі проєкти</a>
+      <span>Демо-проєкт · local.dev</span>
+    </div>
+  </div>
+
+  <header class="barber-header" id="barber-header">
+    <div class="barber-container barber-header__inner">
+      <a class="barber-logo" href="#top" aria-label="КОНТУР — на головну">
+        <span class="barber-logo__name">КОНТУР</span>
+        <span class="barber-logo__sub">barbershop · est. 2016</span>
+      </a>
+
+      <nav class="barber-nav" aria-label="Основна навігація">
+        <a href="#services">Прайс</a>
+        <a href="#masters">Майстри</a>
+        <a href="#schedule">Розклад</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+
+      <div class="barber-header__actions">
+        <a class="barber-header__phone" href="tel:+380449876543">+380 (44) 987-65-43</a>
+        <button class="b-btn b-btn--primary b-btn--sm" type="button" data-open-booking>Записатися</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= HERO ======================= -->
+    <section class="barber-hero" id="top">
+      <div class="barber-hero__glow" aria-hidden="true"></div>
+      <div class="barber-container barber-hero__grid">
+        <div class="barber-hero__copy">
+          <p class="barber-eyebrow reveal"><span aria-hidden="true">✦</span>Барбершоп у центрі · з 2016 року</p>
+          <h1 class="reveal" style="--delay:.06s">Стрижка, яка <em>тримає форму</em> до наступного візиту.</h1>
+          <p class="barber-hero__lead reveal" style="--delay:.12s">КОНТУР — це три майстри, небезпечна бритва, гарячий рушник і жодної метушні. Приходьте за стрижкою, а виходьте з настроєм, який хочеться зберегти.</p>
+          <div class="barber-hero__actions reveal" style="--delay:.18s">
+            <button class="b-btn b-btn--primary" type="button" data-open-booking>Записатися онлайн</button>
+            <a class="b-btn b-btn--ghost" href="#services">Подивитися прайс</a>
+          </div>
+          <dl class="barber-hero__facts reveal" style="--delay:.24s">
+            <div><dt>Майстри</dt><dd>3 барбери</dd></div>
+            <div><dt>На візит</dt><dd>від 45 хвилин</dd></div>
+            <div><dt>Графік</dt><dd>Пн–Нд · 10:00–21:00</dd></div>
+          </dl>
+        </div>
+
+        <div class="barber-hero__visual reveal" style="--delay:.14s">
+          <div class="barber-frame">
+            <div class="barber-frame__top">
+              <span>EST. 2016</span>
+              <span>Київ · Нижній Вал, 12</span>
+            </div>
+
+            <div class="barber-frame__emblem" aria-hidden="true">
+              <span class="barber-frame__ring barber-frame__ring--outer"></span>
+              <span class="barber-frame__ring barber-frame__ring--inner"></span>
+              <span class="barber-frame__monogram">К</span>
+              <svg class="barber-frame__scissors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="15" cy="18" r="8"/>
+                <circle cx="15" cy="46" r="8"/>
+                <path d="M22 23 54 49M22 41 54 15M33 32l3 0"/>
+              </svg>
+              <span class="barber-frame__star barber-frame__star--1">✦</span>
+              <span class="barber-frame__star barber-frame__star--2">✦</span>
+            </div>
+
+            <div class="barber-frame__bottom">
+              <div class="barber-frame__caption">
+                <strong>Стрижуть по-чоловічому.<br>Без зайвих слів.</strong>
+                <span>Класика, fade, королівська бритва</span>
+              </div>
+
+              <div class="barber-next" id="barber-next">
+                <div class="barber-next__top">
+                  <span class="barber-next__dot" aria-hidden="true"></span>
+                  <small>Найближче вікно</small>
+                </div>
+                <strong id="next-slot-title">Сьогодні, 18:30</strong>
+                <p id="next-slot-master">Артем Соколов · 60 хвилин</p>
+                <button class="barber-next__btn" type="button" id="next-slot-btn">
+                  Зайняти час
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="barber-frame__note"><span aria-hidden="true">01</span> Онлайн-запис займає менше хвилини — підтвердження прийде в Telegram</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ПРАЙС ======================= -->
+    <section class="barber-services" id="services">
+      <div class="barber-container">
+        <header class="barber-head">
+          <div class="reveal">
+            <span class="barber-label"><span>01</span> Прайс</span>
+            <h2>Стрижки, борода й догляд — без зайвих слів.</h2>
+          </div>
+          <div class="barber-head__aside reveal" style="--delay:.08s">
+            <p>Чесні ціни без прихованих доплат: укладання й порада щодо домашнього догляду вже включені. Натисніть на послугу — відкриється форма запису з уже вибраною позицією.</p>
+          </div>
+        </header>
+
+        <div class="price-list">
+          <button class="price-row reveal" type="button" data-service="haircut">
+            <span class="price-row__num">01</span>
+            <span class="price-row__main"><h3>Чоловіча стрижка <em class="price-row__badge">Хіт</em></h3></span>
+            <span class="price-row__desc">Ножиці й машинка, укладання включено. Форму підбираємо під тип обличчя й волосся.</span>
+            <span class="price-row__time">60 хв</span>
+            <span class="price-row__price">750 ₴</span>
+            <span class="price-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+
+          <button class="price-row reveal" type="button" data-service="fade" style="--delay:.04s">
+            <span class="price-row__num">02</span>
+            <span class="price-row__main"><h3>Стрижка машинкою / fade</h3></span>
+            <span class="price-row__desc">Плавний перехід без сходинок, чітка лінія й легке укладання.</span>
+            <span class="price-row__time">45 хв</span>
+            <span class="price-row__price">550 ₴</span>
+            <span class="price-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+
+          <button class="price-row reveal" type="button" data-service="beard" style="--delay:.08s">
+            <span class="price-row__num">03</span>
+            <span class="price-row__main"><h3>Оформлення бороди</h3></span>
+            <span class="price-row__desc">Контур, королівська бритва, гарячий рушник і олія на фінал.</span>
+            <span class="price-row__time">40 хв</span>
+            <span class="price-row__price">450 ₴</span>
+            <span class="price-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+
+          <button class="price-row reveal" type="button" data-service="complex" style="--delay:.12s">
+            <span class="price-row__num">04</span>
+            <span class="price-row__main"><h3>Стрижка + борода <em class="price-row__badge price-row__badge--solid">Вигідно</em></h3></span>
+            <span class="price-row__desc">Повний комплекс: стрижка, оформлення бороди, укладання й догляд.</span>
+            <span class="price-row__time">90 хв</span>
+            <span class="price-row__price">1 100 ₴</span>
+            <span class="price-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+
+          <button class="price-row reveal" type="button" data-service="razor" style="--delay:.16s">
+            <span class="price-row__num">05</span>
+            <span class="price-row__main"><h3>Гоління небезпечною бритвою</h3></span>
+            <span class="price-row__desc">Два проходи, гарячий компрес і афтершейв без спирту.</span>
+            <span class="price-row__time">45 хв</span>
+            <span class="price-row__price">550 ₴</span>
+            <span class="price-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+
+          <button class="price-row reveal" type="button" data-service="camo" style="--delay:.2s">
+            <span class="price-row__num">06</span>
+            <span class="price-row__main"><h3>Камуфляж сивини</h3></span>
+            <span class="price-row__desc">М’яке тонування без ефекту фарби — виглядає як «просто виспався».</span>
+            <span class="price-row__time">40 хв</span>
+            <span class="price-row__price">500 ₴</span>
+            <span class="price-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+
+          <button class="price-row reveal" type="button" data-service="kids">
+            <span class="price-row__num">07</span>
+            <span class="price-row__main"><h3>Дитяча стрижка <small>до 10 років</small></h3></span>
+            <span class="price-row__desc">Спокійно, без поспіху й умовлянь. Мультик або улюблена машинка — на вибір.</span>
+            <span class="price-row__time">40 хв</span>
+            <span class="price-row__price">450 ₴</span>
+            <span class="price-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+
+          <button class="price-row reveal" type="button" data-service="care" style="--delay:.04s">
+            <span class="price-row__num">08</span>
+            <span class="price-row__main"><h3>Догляд і стайлінг</h3></span>
+            <span class="price-row__desc">Укладання, доглядова процедура для шкіри голови або стайлінг перед виходом.</span>
+            <span class="price-row__time">25 хв</span>
+            <span class="price-row__price">300 ₴</span>
+            <span class="price-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+        </div>
+
+        <p class="barber-services__note reveal"><span aria-hidden="true">✦</span> Оплата карткою або готівкою після візиту. Якщо не знаєте, що вибрати, — приходьте на консультацію, майстер підкаже під ваше волосся.</p>
+      </div>
+    </section>
+
+    <!-- ======================= МАЙСТРИ ======================= -->
+    <section class="barber-masters" id="masters">
+      <div class="barber-container">
+        <header class="barber-head">
+          <div class="reveal">
+            <span class="barber-label"><span>02</span> Майстри</span>
+            <h2>Люди, до яких повертаються роками.</h2>
+          </div>
+          <div class="barber-head__aside reveal" style="--delay:.08s">
+            <p>Кожен майстер — із профільним навчанням і щонайменше п’ятьма роками за кріслом. Вибирайте за портфоліо та спеціалізацією або довіртеся адміністратору.</p>
+          </div>
+        </header>
+
+        <div class="masters-grid">
+          <article class="master-card reveal">
+            <div class="master-card__art">
+              <svg viewBox="0 0 320 300" role="img" aria-label="Портрет Артема Соколова">
+                <defs>
+                  <linearGradient id="brbBg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2b1c"/><stop offset="1" stop-color="#171009"/></linearGradient>
+                  <linearGradient id="brbSkin1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eec59f"/><stop offset="1" stop-color="#d29b74"/></linearGradient>
+                </defs>
+                <rect width="320" height="300" fill="url(#brbBg1)"/>
+                <circle cx="160" cy="142" r="112" fill="none" stroke="#d7a45c" stroke-opacity=".28"/>
+                <circle cx="160" cy="138" r="90" fill="#d7a45c" opacity=".07"/>
+                <path d="M36 300c6-46 38-72 84-82l40-10 40 10c46 10 78 36 84 82H36Z" fill="#2a2018"/>
+                <path d="M126 214l34 40 34-40-16-8h-36l-16 8Z" fill="#efe3d1"/>
+                <path d="M146 226h28l-14 28-14-28Z" fill="#b78a4e"/>
+                <path d="M112 218c-14 22-22 50-24 82h34c2-26 8-48 20-66l-30-16ZM208 218c14 22 22 50 24 82h-34c-2-26-8-48-20-66l30-16Z" fill="#3b2c1f"/>
+                <path d="M136 190h48v40c0 16-48 16-48 0v-40Z" fill="#c48f6a"/>
+                <path d="M136 208c12 10 36 10 48 0v-18h-48v18Z" fill="#a97756" opacity=".65"/>
+                <ellipse cx="104" cy="140" rx="11" ry="17" fill="#d7a17b"/>
+                <ellipse cx="216" cy="140" rx="11" ry="17" fill="#d7a17b"/>
+                <path d="M108 112c0-38 22-58 52-58s52 20 52 58v30c0 38-22 66-52 66s-52-28-52-66v-30Z" fill="url(#brbSkin1)"/>
+                <path d="M108 146c2 22 10 40 22 50 8 18 22 29 30 29s22-11 30-29c12-10 20-28 22-50-8 14-16 22-26 26-8 10-16 14-26 14s-18-4-26-14c-10-4-18-12-26-26Z" fill="#2a1c13"/>
+                <path d="M142 192c10 7 26 7 36 0-4 9-10 14-18 14s-14-5-18-14Z" fill="#2a1c13"/>
+                <path d="M149 198c6 3 16 3 22 0-2 6-7 10-11 10s-9-4-11-10Z" fill="#b36f60"/>
+                <path d="M128 176c8-7 20-9 32-3 12-6 24-4 32 3-6 3-12 4-18 2-5 4-9 5-14 5s-9-1-14-5c-6 2-12 1-18-2Z" fill="#33241a"/>
+                <path d="M104 118c-8-38 12-68 46-72 16-16 44-10 52 10 16 6 24 26 20 44-6-16-16-26-30-30-12 8-30 14-58 18-12 4-22 16-30 30Z" fill="#2a1c13"/>
+                <path d="M132 68c20-18 48-14 62 8-18-8-40-8-62-8Z" fill="#3e2b1d"/>
+                <path d="M126 124c10-6 22-6 32 0M162 124c10-6 22-6 32 0" stroke="#2a1c13" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <ellipse cx="142" cy="137" rx="6.5" ry="4.5" fill="#f4ead9"/><circle cx="143" cy="137" r="3.2" fill="#2b1a11"/>
+                <ellipse cx="178" cy="137" rx="6.5" ry="4.5" fill="#f4ead9"/><circle cx="179" cy="137" r="3.2" fill="#2b1a11"/>
+                <path d="M160 136v26c0 5-5 7-9 7" stroke="#b17a58" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <path d="M122 112c4-20 16-34 34-40" stroke="#fff" stroke-opacity=".24" stroke-width="6" stroke-linecap="round" fill="none"/>
+              </svg>
+              <span class="master-card__exp">9 років за кріслом</span>
+            </div>
+            <div class="master-card__body">
+              <span class="master-card__role">Топ-барбер</span>
+              <h3>Артем Соколов</h3>
+              <p>Класичні стрижки, fade будь-якої складності й королівська бритва. Прихильник того, що гарна стрижка має відростати красиво.</p>
+              <ul class="master-card__tags">
+                <li>Класика</li>
+                <li>Fade</li>
+                <li>Борода</li>
+              </ul>
+              <button class="b-btn b-btn--ghost b-btn--full master-card__btn" type="button" data-master="artem">
+                Записатися до Артема
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="master-card reveal" style="--delay:.08s">
+            <div class="master-card__art">
+              <svg viewBox="0 0 320 300" role="img" aria-label="Портрет Лева Ковальова">
+                <defs>
+                  <linearGradient id="brbBg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#263327"/><stop offset="1" stop-color="#0f1510"/></linearGradient>
+                  <linearGradient id="brbSkin2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ccab"/><stop offset="1" stop-color="#d9a47f"/></linearGradient>
+                </defs>
+                <rect width="320" height="300" fill="url(#brbBg2)"/>
+                <circle cx="160" cy="142" r="112" fill="none" stroke="#d7a45c" stroke-opacity=".24"/>
+                <circle cx="160" cy="138" r="90" fill="#d7a45c" opacity=".06"/>
+                <path d="M34 300c6-46 38-72 86-82l40-10 40 10c48 10 80 36 86 82H34Z" fill="#1d241d"/>
+                <path d="M126 214l34 40 34-40-16-8h-36l-16 8Z" fill="#f2eadc"/>
+                <path d="M138 234h44l-8 20h-28l-8-20Z" fill="#3c4a3a"/>
+                <path d="M112 218c-14 22-22 50-24 82h34c2-26 8-48 20-66l-30-16ZM208 218c14 22 22 50 24 82h-34c-2-26-8-48-20-66l30-16Z" fill="#2a362a"/>
+                <path d="M136 190h48v40c0 16-48 16-48 0v-40Z" fill="#c9946f"/>
+                <path d="M136 208c12 10 36 10 48 0v-18h-48v18Z" fill="#b07e5d" opacity=".65"/>
+                <ellipse cx="105" cy="140" rx="11" ry="17" fill="#e0ad89"/>
+                <ellipse cx="215" cy="140" rx="11" ry="17" fill="#e0ad89"/>
+                <path d="M108 112c0-38 22-58 52-58s52 20 52 58v28c0 38-22 64-52 64s-52-26-52-64v-28Z" fill="url(#brbSkin2)"/>
+                <!-- зачіска з проділом -->
+                <path d="M104 122c-10-40 10-72 48-76 36-4 62 16 66 54-14-10-30-20-46-24-12 12-38 24-68 30v16Z" fill="#6e4b2f"/>
+                <path d="M156 68c18-2 38 6 48 24-16-8-32-16-48-16v-8Z" fill="#8a6241"/>
+                <path d="M108 114c-2 12-2 22 0 30-6-10-6-22 0-30Z" fill="#6e4b2f"/>
+                <!-- вуса -->
+                <path d="M128 177c10-8 22-8 32-2 10-6 22-6 32 2-7 4-14 4-20 2-4 3-8 4-12 4s-8-1-12-4c-6 2-13 2-20-2Z" fill="#6e4b2f"/>
+                <path d="M147 194c7 5 19 5 26 0-3 7-8 11-13 11s-10-4-13-11Z" fill="#bb7868"/>
+                <!-- окуляри -->
+                <g fill="none" stroke="#2a2118" stroke-width="4.5">
+                  <rect x="119" y="126" width="36" height="28" rx="11"/>
+                  <rect x="165" y="126" width="36" height="28" rx="11"/>
+                  <path d="M155 138h10M119 136l-10-4M201 136l9-4"/>
+                </g>
+                <ellipse cx="138" cy="140" rx="5.5" ry="4" fill="#f4ead9"/><circle cx="139" cy="140" r="3" fill="#33251a"/>
+                <ellipse cx="181" cy="140" rx="5.5" ry="4" fill="#f4ead9"/><circle cx="182" cy="140" r="3" fill="#33251a"/>
+                <path d="M160 140v22c0 4-4 6-8 6" stroke="#bb866b" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <path d="M124 108c6-20 20-32 38-36" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round" fill="none"/>
+              </svg>
+              <span class="master-card__exp">6 років за кріслом</span>
+            </div>
+            <div class="master-card__body">
+              <span class="master-card__role">Барбер</span>
+              <h3>Лев Ковальов</h3>
+              <p>Майстер текстури й м’яких переходів. Підкаже, як укладати волосся вдома, і підбере стрижку під спосіб життя, а не під тренд.</p>
+              <ul class="master-card__tags">
+                <li>Текстурні стрижки</li>
+                <li>Камуфляж</li>
+                <li>Догляд</li>
+              </ul>
+              <button class="b-btn b-btn--ghost b-btn--full master-card__btn" type="button" data-master="lev">
+                Записатися до Лева
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="master-card reveal" style="--delay:.16s">
+            <div class="master-card__art">
+              <svg viewBox="0 0 320 300" role="img" aria-label="Портрет Марка Волкова">
+                <defs>
+                  <linearGradient id="brbBg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2d40"/><stop offset="1" stop-color="#0b131d"/></linearGradient>
+                  <linearGradient id="brbSkin3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d39a70"/><stop offset="1" stop-color="#b47b56"/></linearGradient>
+                </defs>
+                <rect width="320" height="300" fill="url(#brbBg3)"/>
+                <circle cx="160" cy="142" r="112" fill="none" stroke="#d7a45c" stroke-opacity=".26"/>
+                <circle cx="160" cy="138" r="90" fill="#d7a45c" opacity=".06"/>
+                <path d="M36 300c6-46 38-72 84-82l40-10 40 10c46 10 78 36 84 82H36Z" fill="#141c26"/>
+                <path d="M126 214l34 40 34-40-16-8h-36l-16 8Z" fill="#e9e2d5"/>
+                <path d="M146 226h28l-14 28-14-28Z" fill="#1c1b1a"/>
+                <path d="M112 218c-14 22-22 50-24 82h34c2-26 8-48 20-66l-30-16ZM208 218c14 22 22 50 24 82h-34c-2-26-8-48-20-66l30-16Z" fill="#202b38"/>
+                <path d="M136 190h48v40c0 16-48 16-48 0v-40Z" fill="#9f6b4a"/>
+                <path d="M136 208c12 10 36 10 48 0v-18h-48v18Z" fill="#87583b" opacity=".65"/>
+                <ellipse cx="104" cy="140" rx="11" ry="17" fill="#b47b56"/>
+                <ellipse cx="216" cy="140" rx="11" ry="17" fill="#b47b56"/>
+                <path d="M108 112c0-38 22-58 52-58s52 20 52 58v30c0 38-22 66-52 66s-52-28-52-66v-30Z" fill="url(#brbSkin3)"/>
+                <!-- коротка стрижка -->
+                <path d="M106 122c-4-40 18-66 54-66s58 26 54 66c-8-20-22-32-46-34-24-2-46 10-62 34Z" fill="#15110e"/>
+                <path d="M122 82c18-14 48-14 68 0-18-6-48-6-68 0Z" fill="#2b221b"/>
+                <!-- борода -->
+                <path d="M108 146c2 22 10 40 22 50 8 18 22 29 30 29s22-11 30-29c12-10 20-28 22-50-8 14-16 22-26 26-8 10-16 14-26 14s-18-4-26-14c-10-4-18-12-26-26Z" fill="#17120e"/>
+                <path d="M142 192c10 7 26 7 36 0-4 9-10 14-18 14s-14-5-18-14Z" fill="#17120e"/>
+                <path d="M149 198c6 3 16 3 22 0-2 6-7 10-11 10s-9-4-11-10Z" fill="#8f5345"/>
+                <path d="M128 176c8-7 20-9 32-3 12-6 24-4 32 3-6 3-12 4-18 2-5 4-9 5-14 5s-9-1-14-5c-6 2-12 1-18-2Z" fill="#1f1813"/>
+                <path d="M126 124c10-6 22-6 32 0M162 124c10-6 22-6 32 0" stroke="#17120e" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <ellipse cx="142" cy="137" rx="6.5" ry="4.5" fill="#f4ead9"/><circle cx="143" cy="137" r="3.2" fill="#1b100b"/>
+                <ellipse cx="178" cy="137" rx="6.5" ry="4.5" fill="#f4ead9"/><circle cx="179" cy="137" r="3.2" fill="#1b100b"/>
+                <path d="M160 136v26c0 5-5 7-9 7" stroke="#8d5f45" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <path d="M126 108c6-16 18-28 34-32" stroke="#fff" stroke-opacity=".18" stroke-width="6" stroke-linecap="round" fill="none"/>
+              </svg>
+              <span class="master-card__exp">5 років за кріслом</span>
+            </div>
+            <div class="master-card__body">
+              <span class="master-card__role">Барбер-стиліст</span>
+              <h3>Марк Волков</h3>
+              <p>Відповідає за креативні форми, довге волосся й стайлінг. Допоможе зібрати образ під подію й навчить його повторювати.</p>
+              <ul class="master-card__tags">
+                <li>Креативні форми</li>
+                <li>Стайлінг</li>
+                <li>Гоління</li>
+              </ul>
+              <button class="b-btn b-btn--ghost b-btn--full master-card__btn" type="button" data-master="mark">
+                Записатися до Марка
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= РОЗКЛАД ======================= -->
+    <section class="barber-schedule" id="schedule">
+      <div class="barber-container">
+        <header class="barber-head">
+          <div class="reveal">
+            <span class="barber-label"><span>03</span> Розклад</span>
+            <h2>Виберіть день, майстра й час.</h2>
+          </div>
+          <div class="barber-head__aside reveal" style="--delay:.08s">
+            <p>Тут видно реальне завантаження на найближчі 7 днів. Натисніть на вільний час — відкриється форма запису, залишиться лише залишити ім’я та телефон.</p>
+          </div>
+        </header>
+
+        <div class="sched-days reveal" id="sched-days" role="tablist" aria-label="Дні для запису"></div>
+
+        <div class="sched-board reveal" id="sched-board" style="--delay:.06s"></div>
+
+        <div class="sched-foot reveal">
+          <ul class="sched-legend">
+            <li><span class="sched-legend__swatch sched-legend__swatch--free"></span>вільно — можна записатися</li>
+            <li><span class="sched-legend__swatch sched-legend__swatch--busy"></span>зайнято</li>
+            <li><span class="sched-legend__swatch sched-legend__swatch--off"></span>вихідний майстра</li>
+          </ul>
+          <p>Не знайшли зручний час? Зателефонуйте нам: <a href="tel:+380449876543">+380 (44) 987-65-43</a> — іноді вікна звільняються протягом дня.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ПРО БАРБЕРШОП ======================= -->
+    <section class="barber-about" id="about">
+      <div class="barber-container barber-about__grid">
+        <div class="barber-about__intro reveal">
+          <span class="barber-label"><span>04</span> Атмосфера</span>
+          <h2>Не перукарня. Місце, де можна видихнути.</h2>
+        </div>
+        <div class="barber-about__text reveal" style="--delay:.08s">
+          <p>У КОНТУРІ немає конвеєра: на кожного гостя — свій час, чисті інструменти й чашка кави. Ми не вмикаємо телевізор без запиту й не обговорюємо політику, зате завжди підкажемо, який стайлінг підійде саме вам.</p>
+          <p>Приходьте за 5 хвилин до візиту — зустрінемо, запропонуємо напій і почнемо вчасно. Якщо запізнюєтеся більше ніж на 10 хвилин, попередьте, будь ласка, дзвінком: постараємося зсунути графік.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= ПІДВАЛ ======================= -->
+  <footer class="barber-footer" id="contacts">
+    <div class="barber-container">
+      <div class="barber-footer__top reveal">
+        <div class="barber-footer__brand">
+          <a class="barber-logo barber-logo--footer" href="#top" aria-label="КОНТУР — догори">
+            <span class="barber-logo__name">КОНТУР</span>
+            <span class="barber-logo__sub">barbershop · est. 2016</span>
+          </a>
+          <p>Чоловічі стрижки, борода й гоління в самому центрі. Працюємо щодня, любимо, коли повертаються.</p>
+        </div>
+        <div class="barber-footer__col">
+          <h3>Адреса</h3>
+          <p>Київ, вул. Нижній Вал, 12<br>вхід з двору, цокольний поверх</p>
+        </div>
+        <div class="barber-footer__col">
+          <h3>Зв’язатися</h3>
+          <p><a href="tel:+380449876543">+380 (44) 987-65-43</a><br><a href="mailto:hello@kontur-barber.ua">hello@kontur-barber.ua</a></p>
+        </div>
+        <div class="barber-footer__col">
+          <h3>Ми відчинені</h3>
+          <p>Пн–Нд · 10:00–21:00<br>Останній запис о 20:00</p>
+        </div>
+      </div>
+      <div class="barber-footer__bottom">
+        <span>© 2026 КОНТУР. Демо-проєкт для портфоліо.</span>
+        <a href="../index.html#cases"><span aria-hidden="true">←</span> Усі проєкти local.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= МОДАЛЬНЕ ВІКНО ЗАПИСУ ======================= -->
+  <div class="bk-overlay" id="bk-overlay" hidden></div>
+  <div class="bk-modal" id="bk-modal" role="dialog" aria-modal="true" aria-labelledby="bk-modal-title" aria-hidden="true">
+    <div class="bk-modal__panel" role="document">
+      <button class="bk-modal__close" type="button" id="bk-modal-close" aria-label="Закрити вікно запису">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <div class="bk-modal__form-view" id="bk-form-view">
+        <span class="barber-label"><span>Запис</span> КОНТУР</span>
+        <h2 id="bk-modal-title">Записатися до майстра</h2>
+        <p class="bk-modal__lead">Виберіть майстра, послугу та зручний час. Вільні слоти підвантажуються з розкладу.</p>
+
+        <form id="bk-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="bm-master">Майстер <span aria-hidden="true">*</span></label>
+              <select id="bm-master" name="master" required>
+                <option value="" selected disabled>Виберіть майстра</option>
+              </select>
+              <span class="field__error">Виберіть майстра</span>
+            </div>
+            <div class="field">
+              <label for="bm-service">Послуга <span aria-hidden="true">*</span></label>
+              <select id="bm-service" name="service" required>
+                <option value="" selected disabled>Виберіть послугу</option>
+              </select>
+              <span class="field__error">Виберіть послугу</span>
+            </div>
+            <div class="field">
+              <label for="bm-date">Дата <span aria-hidden="true">*</span></label>
+              <select id="bm-date" name="date" required></select>
+              <span class="field__error">Виберіть дату</span>
+            </div>
+            <div class="field">
+              <label for="bm-time">Час <span aria-hidden="true">*</span></label>
+              <select id="bm-time" name="time" required>
+                <option value="" selected disabled>Спочатку виберіть майстра</option>
+              </select>
+              <span class="field__error">Виберіть вільний час</span>
+            </div>
+          </div>
+
+          <p class="bk-modal__notice" id="bk-notice" hidden></p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="bm-name">Ім’я <span aria-hidden="true">*</span></label>
+              <input id="bm-name" name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися" required>
+              <span class="field__error">Напишіть, як до вас звертатися</span>
+            </div>
+            <div class="field">
+              <label for="bm-phone">Телефон <span aria-hidden="true">*</span></label>
+              <input id="bm-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 (__) ___-__-__" required>
+              <span class="field__error">Залиште телефон у форматі +380 (XX) XXX-XX-XX</span>
+            </div>
+          </div>
+
+          <button class="b-btn b-btn--primary b-btn--full" type="submit" id="bm-submit">Підтвердити запис</button>
+          <p class="form-note">Демо-режим: запис не надсилається до барбершопу. У робочій версії він прийшов би адміністратору в Telegram.</p>
+        </form>
+      </div>
+
+      <div class="bk-modal__success" id="bk-success" role="status" aria-live="polite" hidden>
+        <span class="bk-success__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 6.5"/></svg>
+        </span>
+        <span class="barber-label"><span>Готово</span> Запис</span>
+        <h2 id="bk-success-title">Вас записано!</h2>
+        <p id="bk-success-text"></p>
+
+        <dl class="bk-success__details">
+          <div><dt>Майстер</dt><dd id="bk-success-master"></dd></div>
+          <div><dt>Послуга</dt><dd id="bk-success-service"></dd></div>
+          <div><dt>Дата й час</dt><dd id="bk-success-when"></dd></div>
+          <div><dt>Вартість</dt><dd id="bk-success-price"></dd></div>
+        </dl>
+
+        <p class="form-note">Це демо-проєкт: запис не надіслано до барбершопу, а слот зайнято лише у вашому браузері. У робочій версії адміністратор уже отримав би сповіщення в Telegram.</p>
+        <button class="b-btn b-btn--primary b-btn--full" type="button" id="bk-success-done">Чудово</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
