@@ -1,6 +1,6 @@
 # local.dev — портфоліо веброзробника
 
-Мінімалістичний темний сайт-портфоліо на чистих HTML, CSS і JavaScript — без збірки, фреймворків і зовнішніх CDN. Усередині: головна сторінка з послугами, процесом роботи, формою заявки та трьома живими демо-проєктами:
+Мінімалістичний темний сайт-портфоліо на чистих HTML, CSS і JavaScript — без збірки, фреймворків і зовнішніх CDN. Усередині: головна сторінка з послугами, процесом роботи, контактами та трьома живими демо-проєктами:
 
 - **NORD** — сайт кафе з онлайн-меню, кошиком, оформленням замовлення й бронюванням столика;
 - **APEX** — сайт детейлінг-студії з послугами, калькулятором вартості й записом;
@@ -21,8 +21,8 @@
 │   ├── fonts.css               # підключення локальних шрифтів
 │   └── style.css               # стилі головної
 ├── js/
-│   ├── config.js               # контакти, посилання на Telegram, форма
-│   └── main.js                 # меню, анімації, валідація форми
+│   ├── config.js               # контакти й посилання на Telegram
+│   └── main.js                 # меню, анімації, підстановка контактів
 ├── assets/
 │   ├── favicon.svg
 │   └── fonts/                  # woff2-файли шрифтів
@@ -59,21 +59,14 @@ window.SITE_CONFIG = {
   telegramUsername: "Hyzep",
 
   // Повне посилання на Telegram (якщо порожньо — збереться з telegramUsername)
-  telegramUrl: "https://t.me/Hyzep",
-
-  // Адреса обробника форми. Поки порожньо — форма працює в демо-режимі
-  formEndpoint: "",
-
-  // Чи показувати позначку «форма в демо-режимі»
-  demoMode: true
+  telegramUrl: "https://t.me/Hyzep"
 };
 ```
 
 Після зміни:
 
 1. `telegramUsername` і `telegramUrl` підставляться в усі посилання й підписи з `data-tg-link` / `data-tg-handle` на головній: шапка, hero, мобільне меню, блок контактів, підвал.
-2. Якщо підключили надсилання форми (див. нижче) — вкажіть адресу в `formEndpoint` і поставте `demoMode: false`. Позначка про демо-режим зникне автоматично.
-3. Якщо хочете змінити запасний текст `@Hyzep` і посилання в самому HTML (наприклад, для SEO або якщо JavaScript вимкнено), знайдіть `Hyzep` в `index.html` (і в `demos/auto.html`, якщо потрібно) та замініть вручну. Зазвичай достатньо лише `js/config.js`.
+2. Якщо хочете змінити запасний текст `@Hyzep` і посилання в самому HTML (наприклад, для SEO або якщо JavaScript вимкнено), знайдіть `Hyzep` в `index.html` (і в `demos/auto.html`, якщо потрібно) та замініть вручну. Зазвичай достатньо лише `js/config.js`.
 
 ### Що ще можна змінити
 
@@ -108,125 +101,6 @@ http://localhost:4173/
 
 ---
 
-## Форма заявки й Telegram Bot API
-
-Зараз форма на головній працює в **демо-режимі**: перевіряє поля, показує повідомлення про успіх, але нікуди не надсилає дані. Це безпечно й зручно для демонстрації.
-
-Щоб заявки реально приходили в Telegram, є два шляхи.
-
-### Варіант 1. Готова serverless-функція на Vercel (безкоштовно)
-
-**Не можна зберігати токен бота в `js/config.js` чи будь-якому іншому файлі на фронтенді** — його побачить будь-який відвідувач. Токен має жити лише в змінних оточення на сервері.
-
-1. Створіть бота через [@BotFather](https://t.me/BotFather) і скопіюйте токен.
-2. Дізнайтеся `chat_id`:
-   - напишіть боту будь-яке повідомлення й відкрийте `https://api.telegram.org/bot<ТОКЕН>/getUpdates` — у відповіді буде `message.chat.id`;
-   - або напишіть боту [@userinfobot](https://t.me/userinfobot).
-   - Для каналу додайте бота адміністратором і використайте `@ім’я_каналу` або числовий ID каналу.
-3. Створіть у проєкті файл **`api/lead.js`**:
-
-```js
-const escapeHtml = (value) =>
-  String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-
-module.exports = async function handler(req, res) {
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    return res.status(405).json({ ok: false, error: "Method not allowed" });
-  }
-
-  const { name = "", contact = "", topic = "", message = "", page = "" } = req.body || {};
-
-  if (!String(name).trim() || !String(contact).trim() || !String(message).trim()) {
-    return res.status(400).json({ ok: false, error: "Заповніть ім’я, контакт і повідомлення" });
-  }
-
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-
-  if (!token || !chatId) {
-    console.error("TELEGRAM_BOT_TOKEN або TELEGRAM_CHAT_ID не задані");
-    return res.status(500).json({ ok: false, error: "Server is not configured" });
-  }
-
-  const text = [
-    "<b>Нова заявка із сайту</b>",
-    "",
-    `<b>Ім’я:</b> ${escapeHtml(name)}`,
-    `<b>Контакт:</b> ${escapeHtml(contact)}`,
-    `<b>Задача:</b> ${escapeHtml(topic)}`,
-    `<b>Повідомлення:</b> ${escapeHtml(message)}`,
-    page ? `<b>Сторінка:</b> ${escapeHtml(page)}` : ""
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  try {
-    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-        parse_mode: "HTML",
-        disable_web_page_preview: true
-      })
-    });
-
-    const data = await response.json().catch(() => ({}));
-
-    if (!response.ok || !data.ok) {
-      console.error("Telegram API error:", data);
-      return res.status(502).json({ ok: false, error: "Telegram API error" });
-    }
-
-    return res.status(200).json({ ok: true });
-  } catch (error) {
-    console.error(error);
-    return res.status(502).json({ ok: false, error: "Request failed" });
-  }
-};
-```
-
-4. Задеплойте проєкт на Vercel (див. розділ нижче) і додайте в налаштуваннях проєкту **Settings → Environment Variables**:
-
-   | Змінна | Значення |
-   | --- | --- |
-   | `TELEGRAM_BOT_TOKEN` | токен від @BotFather |
-   | `TELEGRAM_CHAT_ID` | ваш chat_id або `@канал` |
-
-   Після додавання змінних зробіть **Redeploy**.
-5. У `js/config.js` вкажіть:
-
-```js
-formEndpoint: "/api/lead",
-demoMode: false
-```
-
-Готово: форма надішле JSON на `/api/lead`, функція перешле заявку в Telegram, а сайт покаже повідомлення про успіх.
-
-> **Важливо:** GitHub Pages не вміє запускати серверний код. Якщо сайт лежить на GitHub Pages, використайте варіант 2 або проксі на Vercel/Netlify.
-
-### Варіант 2. Без свого сервера — Formspree / Getform / FormSubmit
-
-Підійдуть будь-які сервіси, що приймають POST із JSON і пересилають заявки на пошту (у деяких є й інтеграція з Telegram):
-
-1. Зареєструйтеся, наприклад, у [Formspree](https://formspree.io/) або [Getform](https://getform.io/).
-2. Створіть форму й скопіюйте її endpoint, наприклад `https://formspree.io/f/xxxxxxxx`.
-3. Вставте адресу в `formEndpoint` у `js/config.js` і поставте `demoMode: false`.
-
-Корисно знати:
-
-- Formspree на безкоштовному тарифі зазвичай вимагає підтвердити email під час першої заявки.
-- Ліміти безкоштовних тарифів і наявність Telegram-інтеграції залежать від сервісу — перевіряйте умови.
-- Для продакшену варто додати захист від спаму: honeypot-поле у формі вже є, за бажання додатково підключіть reCAPTCHA / Turnstile або rate limiting.
-
----
-
 ## Деплой на GitHub Pages
 
 GitHub Pages безкоштовно роздає статичні сайти. Оскільки всі шляхи в проєкті відносні, сайт працюватиме й у підпапці `https://username.github.io/repo-name/`.
@@ -255,15 +129,11 @@ GitHub Pages безкоштовно роздає статичні сайти. О
 
 Оновлення сайту: внесіть зміни, зробіть `git commit` і `git push` у `main` — Pages оновиться автоматично.
 
-> Форма на GitHub Pages працює лише через зовнішній обробник (Formspree/Getform) — серверна функція `/api/lead` запрацює після деплою на Vercel.
-
 ---
 
 ## Деплой на Vercel
 
-Vercel безкоштовно роздає статику й запускає serverless-функції з папки `api/`.
-
-### Через сайт Vercel (рекомендовано)
+Vercel безкоштовно роздає статичні сайти.
 
 1. Завантажте проєкт у репозиторій GitHub (або GitLab / Bitbucket).
 2. Зайдіть на [vercel.com](https://vercel.com/) → **Add New… → Project** й імпортуйте репозиторій.
@@ -273,49 +143,23 @@ Vercel безкоштовно роздає статику й запускає se
    - **Build Command:** залиште порожнім;
    - **Output Directory:** залиште порожнім або `.`.
 4. Натисніть **Deploy**.
-5. Якщо підключаєте Telegram-форму, додайте змінні оточення `TELEGRAM_BOT_TOKEN` і `TELEGRAM_CHAT_ID` у **Settings → Environment Variables** і зробіть **Redeploy**.
-6. Сайт буде доступний на `https://your-project.vercel.app/`. Кожен `git push` в основну гілку автоматично оновлює продакшен, а пул-реквести отримують власні preview-посилання.
 
-### Через командний рядок
+Сайт буде доступний на `https://your-project.vercel.app/`. Кожен `git push` в основну гілку автоматично оновлює продакшен, а пул-реквести отримують власні preview-посилання.
+
+Через командний рядок:
 
 ```bash
 npm i -g vercel
-vercel
-```
-
-Далі дотримуйтесь підказок майстра. Для публікації в продакшен:
-
-```bash
 vercel --prod
 ```
-
-Змінні оточення можна задати й із термінала:
-
-```bash
-vercel env add TELEGRAM_BOT_TOKEN
-vercel env add TELEGRAM_CHAT_ID
-```
-
-Після додавання змінних виконайте `vercel --prod` ще раз.
 
 ---
 
 ## Деплой на Netlify (коротко)
 
-Netlify теж підійде:
-
 1. **Add new site → Import an existing project**, виберіть репозиторій.
 2. Build command — порожньо, Publish directory — `.`.
-3. Для форми без свого сервера використовуйте Formspree/Getform. Якщо потрібна саме функція Netlify, перенесіть логіку з `api/lead.js` у `netlify/functions/lead.js` (формат `exports.handler = async (event) => ({ statusCode, body })`) і проксуйте шлях:
-   ```toml
-   # netlify.toml
-   [[redirects]]
-     from = "/api/lead"
-     to = "/.netlify/functions/lead"
-     status = 200
-     force = true
-   ```
-   Змінні оточення `TELEGRAM_BOT_TOKEN` і `TELEGRAM_CHAT_ID` задаються в **Site configuration → Environment variables**.
+3. Натисніть **Deploy**.
 
 ---
 
@@ -324,10 +168,10 @@ Netlify теж підійде:
 ### Головна
 
 - Темна тема, один акцентний колір, локальні варіативні шрифти.
-- Секції: hero → «Чим допомагаю бізнесу» → демо-проєкти → процес із 4 кроків → контакти й форма → підвал.
+- Секції: hero → «Чим допомагаю бізнесу» → демо-проєкти → процес із 4 кроків → контакти → підвал.
 - Плавні появи блоків під час прокручування (`IntersectionObserver`), липка шапка, мобільне меню, активний пункт навігації.
 - Анімації вимикаються за `prefers-reduced-motion: reduce`.
-- Форма валідується на клієнті, є honeypot-поле й зрозумілі повідомлення про помилки.
+- Контакти й посилання на Telegram підставляються з `js/config.js`.
 
 ### Демо-проєкти
 
@@ -347,8 +191,6 @@ Netlify теж підійде:
 
 - [ ] У `js/config.js` замінено `telegramUsername` і `telegramUrl` на реальні.
 - [ ] Перевірено телефон, адресу й пошту в демо (`demos/*.html`) — зараз там вигадані дані.
-- [ ] Форма протестована: з порожнім `formEndpoint` працює демо-режим, із підключеним — заявка приходить у Telegram/на пошту.
-- [ ] Токен бота не потрапив у репозиторій і в клієнтський JavaScript.
 - [ ] Сторінка відкрита на телефоні (ширина 360–390 px): немає горизонтального прокручування, меню й модальні вікна працюють.
 - [ ] Перевірено всі три демо на десктопі й мобільному.
 - [ ] (Опційно) додано favicon, Open Graph-теги й аналітику.

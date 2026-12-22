@@ -521,98 +521,27 @@
           </p>
         </header>
 
-        <div class="contact__grid">
-          <div class="contact__aside" data-reveal>
-            <p class="contact__lead">Найшвидший спосіб — написати в Telegram. Відповідаю протягом робочого дня, без менеджерів і довгих ланцюжків листів.</p>
+        <div class="contact__aside" data-reveal>
+          <p class="contact__lead">Найшвидший спосіб — написати в Telegram. Відповідаю протягом робочого дня, без менеджерів і довгих ланцюжків листів.</p>
 
-            <a class="tg-card" href="https://t.me/Hyzep" target="_blank" rel="noopener" data-tg-link>
-              <span class="tg-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
-              </span>
-              <span class="tg-card__text">
-                <small>Написати в Telegram</small>
-                <strong data-tg-handle>@Hyzep</strong>
-              </span>
-              <span class="tg-card__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-              </span>
-            </a>
+          <a class="tg-card" href="https://t.me/Hyzep" target="_blank" rel="noopener" data-tg-link>
+            <span class="tg-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+            </span>
+            <span class="tg-card__text">
+              <small>Написати в Telegram</small>
+              <strong data-tg-handle>@Hyzep</strong>
+            </span>
+            <span class="tg-card__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </a>
 
-            <ul class="contact-list">
-              <li><span>01</span>Відповідаю протягом робочого дня</li>
-              <li><span>02</span>Можна без готового ТЗ — почнемо з пари запитань</li>
-              <li><span>03</span>Працюю віддалено й підключаюся до проєктів по всій Україні</li>
-            </ul>
-          </div>
-
-          <!--
-            ФОРМА ЗВОРОТНОГО ЗВ’ЯЗКУ
-            Зараз працює в демо-режимі: дані нікуди не надсилаються.
-            Як підключити надсилання в Telegram Bot API — дивіться коментар
-            у js/main.js (функція initContactForm) і розділ «Форма заявки та Telegram Bot API» в README.md.
-          -->
-          <form class="contact-form" id="contact-form" novalidate data-reveal style="--delay:.1s">
-            <div class="contact-form__head">
-              <h3>Залишити заявку</h3>
-              <p>Коротко опишіть задачу — повернуся із запитаннями або пропозицією.</p>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="cf-name">Ім’я <span aria-hidden="true">*</span></label>
-                <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися" required aria-describedby="cf-name-error">
-                <span class="field__error" id="cf-name-error">Напишіть, як до вас звертатися</span>
-              </div>
-              <div class="field">
-                <label for="cf-contact">Контакт <span aria-hidden="true">*</span></label>
-                <input id="cf-contact" name="contact" type="text" autocomplete="tel" placeholder="Telegram, телефон або e-mail" required aria-describedby="cf-contact-error">
-                <span class="field__error" id="cf-contact-error">Залиште Telegram, телефон або e-mail для відповіді</span>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="cf-topic">Що потрібно? <span aria-hidden="true">*</span></label>
-              <select id="cf-topic" name="topic" required aria-describedby="cf-topic-error">
-                <option value="" selected disabled>Виберіть задачу</option>
-                <option value="Сайт або лендінг">Сайт або лендінг</option>
-                <option value="Онлайн-меню та бронювання">Онлайн-меню та бронювання</option>
-                <option value="Запис клієнтів">Запис клієнтів</option>
-                <option value="Редизайн і прискорення">Редизайн і прискорення</option>
-                <option value="Автоматизація заявок">Автоматизація заявок</option>
-                <option value="Інше">Інше / поки не визначився</option>
-              </select>
-              <span class="field__error" id="cf-topic-error">Виберіть, що вам ближче</span>
-            </div>
-
-            <div class="field">
-              <label for="cf-message">Задача <span aria-hidden="true">*</span></label>
-              <textarea id="cf-message" name="message" rows="4" placeholder="Наприклад: у нас кафе, потрібен сайт із меню та бронюванням столиків. Хочемо запуститися до кінця місяця." required aria-describedby="cf-message-error"></textarea>
-              <span class="field__error" id="cf-message-error">Розкажіть пару слів про бізнес і задачу</span>
-            </div>
-
-            <label class="checkbox">
-              <input type="checkbox" name="consent" required aria-describedby="cf-consent-error">
-              <span>Погоджуюся на обробку персональних <span class="nowrap">даних <span class="req" aria-hidden="true">*</span></span></span>
-            </label>
-            <span class="field__error field__error--checkbox" id="cf-consent-error">Потрібна згода, щоб я міг відповісти на заявку</span>
-
-            <!-- Пастка для спам-ботів: люди це поле не бачать -->
-            <div class="hp-field" aria-hidden="true">
-              <label for="cf-company">Компанія</label>
-              <input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
-
-            <button class="btn btn--primary btn--full contact-form__submit" type="submit">
-              <span class="btn__label">Надіслати заявку</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-
-            <p class="contact-form__note" data-demo-note>
-              Зараз форма працює в демо-режимі й не надсилає дані. Як підключити її до Telegram — дивіться README.md.
-            </p>
-          </form>
+          <ul class="contact-list">
+            <li><span>01</span>Відповідаю протягом робочого дня</li>
+            <li><span>02</span>Можна без готового ТЗ — почнемо з пари запитань</li>
+            <li><span>03</span>Працюю віддалено й підключаюся до проєктів по всій Україні</li>
+          </ul>
         </div>
       </div>
     </section>

@@ -9,14 +9,5 @@ window.SITE_CONFIG = {
   telegramUsername: "Hyzep",
 
   // Посилання на Telegram. Якщо залишити порожнім, збереться з telegramUsername.
-  telegramUrl: "https://t.me/Hyzep",
-
-  // Адреса обробника форми (serverless-функція, Formspree, Getform тощо).
-  // Поки порожньо — форма працює в демо-режимі й показує повідомлення про успіх,
-  // нікуди не надсилаючи дані. Як підключити Telegram Bot API — див. README.md.
-  formEndpoint: "",
-
-  // Чи показувати позначку «форма в демо-режимі».
-  // true — показувати; false — приховати (наприклад, після підключення formEndpoint).
-  demoMode: true
+  telegramUrl: "https://t.me/Hyzep"
 };
